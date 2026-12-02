@@ -208,37 +208,5 @@
     village.appendChild(b);
   });
 
-  // ---------- Exit: Guestbook ----------
-  const ideas = {
-    "Shared biology": "We share more than 99% of our protein sequences with chimpanzees, and nearly all our DNA with each other (King and Wilson 1975).",
-    "Endurance bodies": "Our bodies evolved to travel long distances, and that belongs to everyone (Bramble and Lieberman 2004).",
-    "Flexible work": "In the deep past, women and men shared the work, including hunting (Haas et al. 2020; Ocobock and Lacy).",
-    "One human family": "Human variation is real but doesn't come in races. Most of it is shared everywhere (Tishkoff and Kidd 2004).",
-    "Stories we tell": "Humans invent categories like race and gender roles, and those stories shape real bodies (Kuzawa and Sweet 2009).",
-    "Culture": "Like chimpanzees, we learn traditions, but we build on them together over generations (Whiten et al. 1999).",
-    "Shared minds": "We are driven to share attention and goals with each other (Tomasello et al. 2005).",
-    "Raising children together": "It takes many caregivers to raise a human child (Hrdy 2009)."
-  };
-  const chips = document.getElementById("chips");
-  const summary = document.getElementById("summary");
-  const picked = [];
-  Object.keys(ideas).forEach(k => {
-    const b = el("button", { class: "chipbtn", type: "button", "aria-pressed": "false" }, k);
-    b.addEventListener("click", () => {
-      const i = picked.indexOf(k);
-      if (i >= 0) picked.splice(i, 1);
-      else { if (picked.length === 3) return; picked.push(k); }
-      chips.querySelectorAll("button").forEach(x => {
-        const on = picked.includes(x.textContent);
-        x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on);
-      });
-      summary.innerHTML = picked.length
-        ? `<p><b>Your answer:</b> being human means ${picked.map(p => p.toLowerCase()).join(", ")}.</p>` +
-          picked.map(p => `<div class="card"><b>${p}.</b> ${ideas[p]}</div>`).join("")
-        : "";
-    });
-    chips.appendChild(b);
-  });
-
   show(location.hash.slice(1) || "lobby");
 })();
