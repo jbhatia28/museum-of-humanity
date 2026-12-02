@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museum of Humanity</title>
+  <meta name="description" content="An interactive museum exploring the question: What makes us human? What makes us similar, and what sets us apart?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#lobby" class="brand" data-go="lobby">Museum of Humanity</a>
+    <nav class="topnav" aria-label="Museum map">
+      <a href="#lobby" data-go="lobby">Lobby</a>
+      <a href="#body" data-go="body">I</a>
+      <a href="#work" data-go="work">II</a>
+      <a href="#variation" data-go="variation">III</a>
+      <a href="#culture" data-go="culture">IV</a>
+      <a href="#exit" data-go="exit">Exit</a>
+    </nav>
+  </header>
+
+  <main id="app">
+
+    <!-- ===================== LOBBY ===================== -->
+    <section class="room" id="room-lobby" data-room="lobby">
+      <div class="hero">
+        <p class="eyebrow">Welcome, visitor</p>
+        <h1>What makes us <em>human</em>?</h1>
+        <p class="lede">What makes us similar, and what sets us apart? This museum answers in four galleries. Each one looks at a different part of being human: our bodies, our work, our differences, and our connections. In each gallery you will find exhibits to open and an activity to try.</p>
+        <button class="btn primary" data-go="body">Begin the tour →</button>
+      </div>
+
+      <div class="placard">
+        <h2>About this museum</h2>
+        <p>People often answer "what makes us human?" with one trait: big brains, tools, language. Anthropology suggests a different answer. Being human is a mix of biology and culture that can't be pulled apart. We share most of our biology with other primates. We share almost all of it with each other. And the differences that seem the most "natural," like who hunts or what race someone is, often turn out to be stories that cultures tell.</p>
+        <p>As you walk through, watch for two kinds of signs. <span class="tag same">Similar</span> marks what humans share with each other or with other animals. <span class="tag apart">Sets us apart</span> marks what makes humans unusual.</p>
+      </div>
+
+      <h2 class="section-title">Floor map</h2>
+      <div class="map">
+        <button class="door" data-go="body"><span class="num">I</span><span class="dname">Our Shared Body</span><span class="dsub">Evolution, primates, and built-to-run bodies</span></button>
+        <button class="door" data-go="work"><span class="num">II</span><span class="dname">Who Did the Work?</span><span class="dsub">The "Man the Hunter" myth</span></button>
+        <button class="door" data-go="variation"><span class="num">III</span><span class="dname">Same and Different</span><span class="dsub">Human variation vs. race</span></button>
+        <button class="door" data-go="culture"><span class="num">IV</span><span class="dname">Culture and Connection</span><span class="dsub">Sharing minds and raising children together</span></button>
+      </div>
+    </section>
+
+    <!-- ===================== ROOM I ===================== -->
+    <section class="room" id="room-body" data-room="body" hidden>
+      <p class="eyebrow">Gallery I</p>
+      <h1>Our Shared Body</h1>
+      <div class="placard">
+        <p>Our bodies are a record of our evolution. In 1975, Mary-Claire King and Allan Wilson compared human and chimpanzee proteins and found them more than 99 percent identical. They argued that what sets us apart comes less from different genes and more from how genes are switched on and off. Biologically, we are primates through and through.</p>
+        <p>But our bodies were also shaped in their own direction. Bramble and Lieberman (2004) argue that, starting about two million years ago, the genus <i>Homo</i> evolved to run long distances. No other primate has that set of traits.</p>
+        <p><span class="tag same">Similar</span> We share most of our biology with other apes. <span class="tag apart">Sets us apart</span> A body built for endurance, which opened up new ways of finding food and moving across the land.</p>
+      </div>
+
+      <h2 class="section-title">Exhibit cases</h2>
+      <div class="cases">
+        <details class="case"><summary><span class="case-icon">🧬</span>Case 1 · Nearly identical</summary>
+          <p>King and Wilson found that the average human protein is more than 99% identical to its chimpanzee version. That difference is smaller than the one between many pairs of closely related species. Their conclusion was that changes in <b>gene regulation</b>, meaning when and how much a gene is used, matter more than changes in the genes themselves.</p>
+          <p class="cite">King and Wilson 1975</p></details>
+        <details class="case"><summary><span class="case-icon">🏃</span>Case 2 · Born to run?</summary>
+          <p>Humans are poor sprinters but excellent long-distance runners. Bramble and Lieberman list features that help running far more than walking, such as springy tendons, a ligament that keeps the head steady, and a large gluteus maximus. They argue these appeared with early <i>Homo</i> and may have helped our ancestors scavenge and hunt.</p>
+          <p class="cite">Bramble and Lieberman 2004</p></details>
+        <details class="case"><summary><span class="case-icon">🔥</span>Case 3 · Bodies for everyone</summary>
+          <p>These running traits belong to <b>all</b> humans, not one sex. Ocobock and Lacy point out that bodies with more estrogen burn fat efficiently and recover well from exercise, which suits endurance. The human body evolved for a species where everyone moved, carried, and worked. Gallery II follows that thread.</p>
+          <p class="cite">Ocobock and Lacy, SAPIENS</p></details>
+      </div>
+
+      <div class="activity">
+        <h2>Activity · Built to Run</h2>
+        <p>Tap each body part to see how it helps with long-distance running.</p>
+        <div class="bodygrid" id="bodygrid"></div>
+        <div class="bodyinfo" id="bodyinfo" aria-live="polite"><p class="muted">Pick a body part above.</p></div>
+        <p class="progress" id="bodyprogress"></p>
+      </div>
+
+      <div class="activity">
+        <h2>Activity · Human, chimp, or both?</h2>
+        <p>For each trait, decide who has it.</p>
+        <div id="quiz1" class="quiz"></div>
+      </div>
+
+      <div class="room-nav"><button class="btn" data-go="lobby">← Lobby</button><button class="btn primary" data-go="work">Gallery II →</button></div>
+    </section>
+
+    <!-- ===================== ROOM II ===================== -->
+    <section class="room" id="room-work" data-room="work" hidden>
+      <p class="eyebrow">Gallery II</p>
+      <h1>Who Did the Work?</h1>
+      <div class="placard">
+        <p>Many museums and textbooks tell a familiar story about early humans: men went out to hunt and women stayed near camp to gather and care for children. Biological anthropologists Cara Ocobock and Sarah Lacy call this a "just-so story without sufficient evidentiary support." The evidence from bones, burials, and bodies suggests that in the Paleolithic, everyone did many kinds of work.</p>
+        <p><span class="tag same">Similar</span> Women and men in the past shared the same work, injuries, and lives. <span class="tag apart">Sets us apart</span> Humans are the species that tells stories about itself. Sometimes those stories say more about the present than about the past.</p>
+      </div>
+
+      <h2 class="section-title">Exhibit cases</h2>
+      <div class="cases">
+        <details class="case"><summary><span class="case-icon">🦴</span>Case 1 · Same injuries</summary>
+          <p>Neanderthal women and men show the same patterns of bone injury from hunting large animals, and the same wear on their front teeth from using them as a "third hand." Early modern humans show few sex differences in injury or wear either. Burials also show no differences by sex in grave goods until agriculture appeared.</p>
+          <p class="cite">Ocobock and Lacy, SAPIENS</p></details>
+        <details class="case"><summary><span class="case-icon">🏹</span>Case 2 · The hunter of Wilamaya Patjxa</summary>
+          <p>About 9,000 years ago in the Andes of Peru, a young person aged about 17 to 19 was buried with a full big-game hunting toolkit. Proteins from the teeth showed the hunter was female. When Randall Haas and colleagues reviewed other early burials in the Americas that included hunting tools, they estimated that 30 to 50 percent of big-game hunters may have been women.</p>
+          <p class="cite">Haas et al. 2020</p></details>
+        <details class="case"><summary><span class="case-icon">📚</span>Case 3 · Who tells the story?</summary>
+          <p>A recent reanalysis of ethnographic records found that women hunted in about 79 percent of the cultures described. Ocobock and Lacy argue that earlier researchers often left this out because they brought their own assumptions about gender into the field. Among the Agta of the Philippines, women keep hunting during pregnancy and while caring for children.</p>
+          <p class="cite">Ocobock and Lacy, SAPIENS</p></details>
+      </div>
+
+      <div class="activity">
+        <h2>Activity · Myth or Evidence?</h2>
+        <p>Sort each statement. Is it the old myth, or what the evidence shows?</p>
+        <div id="sorter" class="sorter"></div>
+        <p class="progress" id="sortprogress"></p>
+      </div>
+
+      <blockquote class="pull">"It was not a utopia, but it was not a patriarchy."<cite>Ocobock and Lacy, on Paleolithic life</cite></blockquote>
+
+      <div class="room-nav"><button class="btn" data-go="body">← Gallery I</button><button class="btn primary" data-go="variation">Gallery III →</button></div>
+    </section>
+
+    <!-- ===================== ROOM III ===================== -->
+    <section class="room" id="room-variation" data-room="variation" hidden>
+      <p class="eyebrow">Gallery III</p>
+      <h1>Same and Different</h1>
+      <div class="placard">
+        <p>Humans really do vary. We differ in height, skin color, blood type, and disease risk. But Alan Goodman and Joseph Graves argue that "biological races do not exist in humans." Human variation is real, but it doesn't sort people into a few separate boxes. Race is real too, as a social category with very real effects on people's lives.</p>
+        <p><span class="tag same">Similar</span> Genetically, we are one of the least varied species on Earth, and most of our differences are shared across every population. <span class="tag apart">Sets us apart</span> Humans invent categories, then live inside them. What race does to people is social, and it shows up in their bodies.</p>
+      </div>
+
+      <h2 class="section-title">Exhibit cases</h2>
+      <div class="cases">
+        <details class="case"><summary><span class="case-icon">🌍</span>Case 1 · Africa holds the most diversity</summary>
+          <p>Humans evolved in Africa, so African populations carry the most genetic diversity. Two people from different parts of Africa can differ more from each other than either differs from someone in Europe or Asia. Tishkoff and Kidd show that human variation changes gradually across geography instead of falling into separate racial groups, which makes race a poor stand-in for genetics in medicine.</p>
+          <p class="cite">Tishkoff and Kidd 2004 · Goodman and Graves, SAPIENS</p></details>
+        <details class="case"><summary><span class="case-icon">📜</span>Case 2 · A human invention</summary>
+          <p>Racial categories were built over centuries. Goodman and Graves trace them from medieval European ideas about "blood" to colonial laws, like Virginia's 1691 ban on marriage between Europeans and Africans. These categories were used to justify slavery and colonization. As historian Evelynn Hammonds put it: "We made it; we can unmake it."</p>
+          <p class="cite">Goodman and Graves, SAPIENS</p></details>
+        <details class="case"><summary><span class="case-icon">❤️</span>Case 3 · Racism gets under the skin</summary>
+          <p>Black Americans have higher rates of heart disease. Kuzawa and Sweet argue that the cause is not "race genes" but <b>embodiment</b>: discrimination and stress, even during pregnancy, change how a body develops, including through epigenetic changes. Arline Geronimus calls the wear and tear of chronic stress from racism "weathering."</p>
+          <p class="cite">Kuzawa and Sweet 2009 · Goodman and Graves, SAPIENS</p></details>
+      </div>
+
+      <div class="activity">
+        <h2>Activity · Where is the variation?</h2>
+        <p>Each dot is a person. Their color stands for a trait that varies, like a genetic marker. Group them by region and see what happens.</p>
+        <div class="dots-controls">
+          <button class="btn small" id="dotsMix">Everyone together</button>
+          <button class="btn small" id="dotsGroup">Group by region</button>
+        </div>
+        <svg id="dots" viewBox="0 0 600 260" role="img" aria-label="Dots representing people, colored by a trait"></svg>
+        <p id="dotsCaption" class="caption" aria-live="polite">Everyone, mixed together. Notice the range of colors.</p>
+      </div>
+
+      <div class="activity">
+        <h2>Activity · Bust three myths</h2>
+        <p>Tap a card to flip it.</p>
+        <div class="flips" id="flips"></div>
+      </div>
+
+      <div class="room-nav"><button class="btn" data-go="work">← Gallery II</button><button class="btn primary" data-go="culture">Gallery IV →</button></div>
+    </section>
+
+    <!-- ===================== ROOM IV ===================== -->
+    <section class="room" id="room-culture" data-room="culture" hidden>
+      <p class="eyebrow">Gallery IV</p>
+      <h1>Culture and Connection</h1>
+      <div class="placard">
+        <p>Culture is not unique to humans. Chimpanzee communities have their own traditions that they pass down. What seems unusual about humans is how much we <b>share</b>: our attention, our goals, and even the work of raising children. Michael Tomasello and colleagues call this "shared intentionality." Sarah Blaffer Hrdy argues that it began with "mothers and others," a species where many people help raise each baby.</p>
+        <p><span class="tag same">Similar</span> Like chimpanzees, we learn traditions from our groups. <span class="tag apart">Sets us apart</span> We build on each other's minds, sharing goals and caring for each other's children.</p>
+      </div>
+
+      <h2 class="section-title">Exhibit cases</h2>
+      <div class="cases">
+        <details class="case"><summary><span class="case-icon">🐒</span>Case 1 · Chimpanzee cultures</summary>
+          <p>Andrew Whiten and colleagues compared long-term chimpanzee field sites across Africa. They found 39 behaviors, like cracking nuts with stone hammers or fishing for termites with sticks, that are customary in some communities but missing in others, and that the local environment can't explain. These are traditions passed on by learning, which is a kind of culture.</p>
+          <p class="cite">Whiten et al. 1999</p></details>
+        <details class="case"><summary><span class="case-icon">👉</span>Case 2 · Pointing to share</summary>
+          <p>Around their first birthday, human babies start pointing at things just to share interest: "Look at that!" Tomasello and colleagues argue that great apes understand what others want, but humans are unusually driven to share goals and attention. That shared mind is the base for language, teaching, and building on each other's ideas.</p>
+          <p class="cite">Tomasello et al. 2005</p></details>
+        <details class="case"><summary><span class="case-icon">👶</span>Case 3 · It takes a village</summary>
+          <p>Human babies are costly. They take years to raise, and mothers often have a new baby before the last child can feed itself. Hrdy argues that our ancestors became "cooperative breeders," relying on fathers, grandmothers, siblings, and others. Growing up with many caregivers may have pushed humans to become skilled at reading other people's minds.</p>
+          <p class="cite">Hrdy 2009</p></details>
+      </div>
+
+      <div class="activity">
+        <h2>Activity · Who raises the baby?</h2>
+        <p>Add helpers around the baby and see how each one contributes.</p>
+        <div class="village" id="village"></div>
+        <div class="bodyinfo" id="villageinfo" aria-live="polite"><p class="muted">Tap a helper to bring them in.</p></div>
+      </div>
+
+      <div class="room-nav"><button class="btn" data-go="variation">← Gallery III</button><button class="btn primary" data-go="exit">Exit hall →</button></div>
+    </section>
+
+    <!-- ===================== EXIT ===================== -->
+    <section class="room" id="room-exit" data-room="exit" hidden>
+      <p class="eyebrow">Exit hall</p>
+      <h1>So, what makes us human?</h1>
+      <div class="placard">
+        <p>After four galleries, the answer is not a single trait. We share our bodies with other primates, and nearly all of our DNA with each other. What sets us apart is what we do with that shared biology. We run long distances, divide work in flexible ways, invent categories like race, and share our minds and our children. Biology and culture shape each other.</p>
+      </div>
+
+      <div class="activity">
+        <h2>Guestbook · Your answer</h2>
+        <p>Pick up to three ideas that you think matter most, then read your exhibit summary.</p>
+        <div class="chips" id="chips"></div>
+        <div class="summary" id="summary" aria-live="polite"></div>
+      </div>
+
+      <h2 class="section-title">Works cited</h2>
+      <ol class="refs">
+        <li>Bramble, Dennis M., and Daniel E. Lieberman. 2004. "Endurance Running and the Evolution of <i>Homo</i>." <i>Nature</i> 432 (7015): 345–352.</li>
+        <li>Goodman, Alan, and Joseph L. Graves Jr. n.d. "Athletics, IQ, Health: Three Myths of Race." <i>SAPIENS</i>. https://www.sapiens.org/biology/athletics-iq-health-myths-of-race/.</li>
+        <li>Haas, Randall, James Watson, Tammy Buonasera, John Southon, Jennifer C. Chen, Sarah Noe, Kevin Smith, et al. 2020. "Female Hunters of the Early Americas." <i>Science Advances</i> 6 (45): eabd0310.</li>
+        <li>Hrdy, Sarah Blaffer. 2009. <i>Mothers and Others: The Evolutionary Origins of Mutual Understanding</i>. Cambridge, MA: Belknap Press of Harvard University Press.</li>
+        <li>King, Mary-Claire, and A. C. Wilson. 1975. "Evolution at Two Levels in Humans and Chimpanzees." <i>Science</i> 188 (4184): 107–116.</li>
+        <li>Kuzawa, Christopher W., and Elizabeth Sweet. 2009. "Epigenetics and the Embodiment of Race: Developmental Origins of US Racial Disparities in Cardiovascular Health." <i>American Journal of Human Biology</i> 21 (1): 2–15.</li>
+        <li>Ocobock, Cara, and Sarah A. Lacy. n.d. "Dismantling the 'Man the Hunter' Myth." <i>SAPIENS</i>. https://www.sapiens.org/biology/gendered-labor-ancient/.</li>
+        <li>Tishkoff, Sarah A., and Kenneth K. Kidd. 2004. "Implications of Biogeography of Human Populations for 'Race' and Medicine." <i>Nature Genetics</i> 36 (11 Suppl): S21–S27.</li>
+        <li>Tomasello, Michael, Malinda Carpenter, Josep Call, Tanya Behne, and Henrike Moll. 2005. "Understanding and Sharing Intentions: The Origins of Cultural Cognition." <i>Behavioral and Brain Sciences</i> 28 (5): 675–691.</li>
+        <li>Whiten, A., J. Goodall, W. C. McGrew, T. Nishida, V. Reynolds, Y. Sugiyama, C. E. G. Tutin, R. W. Wrangham, and C. Boesch. 1999. "Cultures in Chimpanzees." <i>Nature</i> 399: 682–685.</li>
+      </ol>
+
+      <div class="room-nav"><button class="btn" data-go="culture">← Gallery IV</button><button class="btn primary" data-go="lobby">Back to the lobby</button></div>
+    </section>
+  </main>
+
+  <footer class="foot">An ANTH 1000 Unessay · Museum of Humanity</footer>
+  <script src="script.js"></script>
+</body>
+</html>
