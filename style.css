@@ -138,8 +138,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .face.front b { font-size: 1.1rem; }
 .face.back { background: var(--same-bg); color: var(--ink); transform: rotateY(180deg); font-size: .92rem; }
 
-.pull { font-family: Fraunces, Georgia, serif; font-size: 1.5rem; text-align: center; margin: 28px 0; color: var(--accent); }
-.pull cite { display: block; font: italic .85rem Inter, sans-serif; color: var(--muted); margin-top: 6px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .summary { margin-top: 16px; }
